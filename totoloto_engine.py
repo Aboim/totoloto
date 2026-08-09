@@ -56,30 +56,21 @@ class TotolotoEngine:
         logger.info("Starting data import...")
         all_results = []
 
-        csv_files = ["totoloto.csv", "TOTOLOTO.csv", "data/totoloto.csv"]
-        for f in csv_files:
-            if os.path.exists(f):
-                all_results = self.scraper.load_csv_data(f)
-                if all_results:
-                    logger.info("Loaded %d results from %s", len(all_results), f)
-                    break
+        try:
+            all_results = self.scraper.fetch_year_data()
+            if all_results:
+                logger.info("Web scraper: %d results", len(all_results))
+        except Exception as e:
+            logger.warning("Web scraper failed: %s", e)
 
         if not all_results:
-            logger.info("No CSV found. Trying web scraper...")
-            try:
-                all_results = self.scraper.fetch_homepage_latest()
-            except Exception as e:
-                logger.warning("Web scraper failed: %s", e)
-
-            if not all_results:
-                for year in range(self.start_year, self.current_year + 1):
-                    try:
-                        data = self.scraper.fetch_year_data(year)
-                        if data:
-                            all_results.extend(data)
-                            logger.info("Year %d: %d results", year, len(data))
-                    except Exception as exc:
-                        logger.error("Year %d: %s", year, exc)
+            csv_files = ["totoloto.csv", "TOTOLOTO.csv", "data/totoloto.csv"]
+            for f in csv_files:
+                if os.path.exists(f):
+                    all_results = self.scraper.load_csv_data(f)
+                    if all_results:
+                        logger.info("CSV: %d results from %s", len(all_results), f)
+                        break
 
         new_count = insert_results(all_results) if all_results else 0
         self.stats.invalidate_caches()

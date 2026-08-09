@@ -18,9 +18,9 @@ NUM_MAX = 49
 BONUS_COUNT = 1
 BONUS_MAX = 13
 
-# Scraper Settings
-BASE_URL = "https://www.jogossantacasa.pt/web/SCEstatistica/totoloto"
-HOME_URL = "https://www.jogossantacasa.pt/"
+# Scraper Settings (loteriaguru.com)
+BASE_URL = "https://loteriaguru.com/portugal-resultados-loteria/pt-totoloto/pt-totoloto-historico-de-resultados"
+HOME_URL = "https://loteriaguru.com/"
 START_YEAR = 1985
 
 # App Settings
